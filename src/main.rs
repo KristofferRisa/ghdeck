@@ -65,6 +65,8 @@ enum Sub {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    // rustls 0.23.48 deprecates the ring provider (no post-quantum); keep ring until we move to aws-lc-rs.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let cli = Cli::parse();
     let path = cli.config.clone().unwrap_or_else(config::config_path);
