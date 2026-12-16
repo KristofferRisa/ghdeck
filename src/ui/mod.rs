@@ -278,9 +278,7 @@ mod tests {
     };
 
     fn app() -> App {
-        // rustls 0.23.48 deprecates the ring provider (no post-quantum); keep ring until we move to aws-lc-rs.
-        #[allow(deprecated)]
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
         let cfg = Config {
             hosts: vec![HostConfig { name: "t".into(), host: "example.ghe.com".into(), ..Default::default() }],
             deploy: toml::from_str("[[tiers]]\nname='prod'\nenvironments=['prod']\nrelease='latest'").unwrap(),
